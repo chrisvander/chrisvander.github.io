@@ -1,0 +1,13 @@
+diff --git a/components/Icon.astro b/components/Icon.astro
+index 85596f5ee30eaa8277a2fb2915a92c26bd25e6a9..f6c604a014965607a0c87504ec75d0f6f2100a63 100644
+--- a/components/Icon.astro
++++ b/components/Icon.astro
+@@ -54,7 +54,7 @@ const sets = Object.keys(include);
+ 
+ const includeSymbol = !inline && i === 0;
+ 
+-let [setName, iconName] = (name as string).split(":");
++let [setName = "", iconName] = (name as string).split(":");
+ 
+ if (!setName && iconName) {
+   const err = new AstroIconError(`Invalid "name" provided!`);

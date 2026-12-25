@@ -12,7 +12,7 @@ export async function GET(context: { site: string }) {
       .filter((post) => post.data.draft !== true)
       .map((post) => ({
         link: `/posts/${post.id}`,
-        content: marked.parse(post.body ?? ""),
+        content: marked.parse(post.body ?? "", { async: false }),
         ...post.data,
       })),
   });
